@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: hsl(40 50% 98%);
+  --foreground: hsl(20 10% 10%);
+  --card: hsl(40 50% 100%);
+  --card-foreground: hsl(20 10% 10%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(20 10% 10%);
+  --primary: hsl(20 10% 10%);
+  --primary-foreground: hsl(40 50% 98%);
+  --secondary: hsl(40 30% 94%);
+  --secondary-foreground: hsl(20 10% 15%);
+  --muted: hsl(40 30% 94%);
+  --muted-foreground: hsl(20 10% 45%);
+  --accent: hsl(40 30% 94%);
+  --accent-foreground: hsl(20 10% 15%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(20 10% 90%);
+  --input: hsl(20 10% 90%);
+  --ring: hsl(20 10% 10%);
+  --chart-1: hsl(12 76% 61%);
+  --chart-2: hsl(173 58% 39%);
+  --chart-3: hsl(197 37% 24%);
+  --chart-4: hsl(43 74% 66%);
+  --chart-5: hsl(27 87% 67%);
+  --radius: 0.8rem;
+}
+
+.dark {
+  --background: hsl(20 10% 5%);
+  --foreground: hsl(20 5% 90%);
+  --card: hsl(20 10% 7%);
+  --card-foreground: hsl(20 5% 90%);
+  --popover: hsl(20 10% 7%);
+  --popover-foreground: hsl(20 5% 90%);
+  --primary: hsl(20 5% 90%);
+  --primary-foreground: hsl(20 10% 5%);
+  --secondary: hsl(20 10% 12%);
+  --secondary-foreground: hsl(20 5% 90%);
+  --muted: hsl(20 10% 12%);
+  --muted-foreground: hsl(20 5% 65%);
+  --accent: hsl(20 10% 12%);
+  --accent-foreground: hsl(20 5% 90%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(20 5% 90%);
+  --border: hsl(20 10% 15%);
+  --input: hsl(20 10% 15%);
+  --ring: hsl(20 5% 90%);
+  --chart-1: hsl(220 70% 50%);
+  --chart-2: hsl(160 60% 45%);
+  --chart-3: hsl(30 80% 55%);
+  --chart-4: hsl(280 65% 60%);
+  --chart-5: hsl(340 75% 55%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in srgb, var(--ring), transparent 50%);
+  }
+  body {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html {
+    font-family: var(--font-sans);
+  }
+}
